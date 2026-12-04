@@ -143,20 +143,19 @@ export default function Header() {
                     ? "from-blue-600/10 to-purple-600/10"
                     : "from-blue-600/0 to-purple-600/0"
                 )}>Products</NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <ul className="grid w-[400px] gap-3 p-6 md:w-[500px] md:grid-cols-2 lg:w-[650px] rounded-xl shadow-xl bg-white/95">
-                    {products.map((product) => (
-                      <ListItem
-                        key={product.title}
-                        title={product.title}
-                        href={product.href}
-                        icon={product.icon || null}
-                      >
-                        {product.description}
-                      </ListItem>
-                    ))}
-                  </ul>
-                </NavigationMenuContent>
+               <NavigationMenuItem>
+  <NavigationMenuLink
+    href="https://shop.victss.com"
+    target="_blank"
+    rel="noopener noreferrer"
+    className={cn(
+      navigationMenuTriggerStyle(),
+      "font-medium bg-gradient-to-r from-blue-600/0 to-purple-600/0 hover:from-blue-600/10 hover:to-purple-600/10 transition-all"
+    )}
+  >
+    Products
+  </NavigationMenuLink>
+</NavigationMenuItem>
               </NavigationMenuItem>
               <NavigationMenuItem>
                 <Link href="/contact" legacyBehavior passHref>
@@ -263,14 +262,15 @@ export default function Header() {
               </summary>
               <div className="pl-4 mt-2 space-y-1">
                 {products.map((product) => (
-                  <Link
-                    key={product.title}
-                    href={product.href}
-                    className="flex items-center gap-2 px-4 py-2 text-sm text-gray-600 hover:text-blue-600 rounded-lg hover:bg-blue-50 transition-colors"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    {product.title}
-                  </Link>
+               <Link
+  href="https://shop.victss.com"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="flex items-center py-2 px-4 rounded-lg hover:bg-gradient-to-r hover:from-blue-600/10 hover:to-purple-600/10 transition-colors"
+  onClick={() => setIsMenuOpen(false)}
+>
+  <span className="font-medium">Products</span>
+</Link>
                 ))}
               </div>
             </details>
