@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState, useEffect } from "react"
@@ -16,24 +17,23 @@ import {
 import { cn } from "@/lib/utils"
 import { Menu, X, ChevronDown } from "lucide-react"
 
+const SHOP_URL = "https://shop.victss.com"
+
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [hoveredMenu, setHoveredMenu] = useState<string | null>(null)
 
-  // Handle scroll effect
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setScrolled(true)
-      } else {
-        setScrolled(false)
-      }
-    }
+    const handleScroll = () => setScrolled(window.scrollY > 20)
 
     window.addEventListener("scroll", handleScroll)
+    handleScroll()
+
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
+
+  const closeMobileMenu = () => setIsMenuOpen(false)
 
   return (
     <header
@@ -45,54 +45,73 @@ export default function Header() {
       )}
     >
       <div className="container flex h-20 items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Link href="/" className="flex items-center gap-2 relative group">
-            <div className="relative">
-              <Image
-                src="/logo.webp"
-                alt="Logo"
-                width={54}
-                height={54}
-                className="transition-transform duration-300 group-hover:scale-110"
-              />
-              <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-blue-600/20 to-purple-600/20 blur opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            </div>
-            <div className="flex flex-col">
-              <span className="font-bold text-2xl bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent transform transition-all duration-300 group-hover:translate-x-1">Verma ICT</span>
-              <span className="text-gray-800 text-lg transform transition-all duration-300 group-hover:translate-x-1">&amp; Software Solutions</span>
-            </div>
-          </Link>
-        </div>
 
+        {/* Logo */}
+        <Link href="/" className="flex items-center gap-2 relative group">
+          <div className="relative">
+            <Image
+              src="/logo.webp"
+              alt="Logo"
+              width={54}
+              height={54}
+              className="transition-transform duration-300 group-hover:scale-110"
+            />
+            <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-blue-600/20 to-purple-600/20 blur opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          </div>
+
+          <div className="flex flex-col">
+            <span className="font-bold text-2xl bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent transition-all duration-300 group-hover:translate-x-1">
+              Verma ICT
+            </span>
+            <span className="text-gray-800 text-lg transition-all duration-300 group-hover:translate-x-1">
+              &amp; Software Solutions
+            </span>
+          </div>
+        </Link>
+
+        {/* Desktop Navigation */}
         <div className="hidden md:flex">
           <NavigationMenu>
             <NavigationMenuList className="gap-1">
+
+              {/* Home */}
               <NavigationMenuItem>
                 <Link href="/" legacyBehavior passHref>
                   <NavigationMenuLink className={cn(
                     navigationMenuTriggerStyle(),
                     "font-medium bg-gradient-to-r from-blue-600/0 to-purple-600/0 hover:from-blue-600/10 hover:to-purple-600/10 transition-all"
-                  )}>Home</NavigationMenuLink>
+                  )}>
+                    Home
+                  </NavigationMenuLink>
                 </Link>
               </NavigationMenuItem>
+
+              {/* About */}
               <NavigationMenuItem>
                 <Link href="/about" legacyBehavior passHref>
                   <NavigationMenuLink className={cn(
                     navigationMenuTriggerStyle(),
                     "font-medium bg-gradient-to-r from-blue-600/0 to-purple-600/0 hover:from-blue-600/10 hover:to-purple-600/10 transition-all"
-                  )}>About</NavigationMenuLink>
+                  )}>
+                    About
+                  </NavigationMenuLink>
                 </Link>
               </NavigationMenuItem>
+
+              {/* Services */}
               <NavigationMenuItem
-                onMouseEnter={() => setHoveredMenu('services')}
+                onMouseEnter={() => setHoveredMenu("services")}
                 onMouseLeave={() => setHoveredMenu(null)}
               >
                 <NavigationMenuTrigger className={cn(
                   "font-medium bg-gradient-to-r",
-                  hoveredMenu === 'services'
+                  hoveredMenu === "services"
                     ? "from-blue-600/10 to-purple-600/10"
                     : "from-blue-600/0 to-purple-600/0"
-                )}>Services</NavigationMenuTrigger>
+                )}>
+                  Services
+                </NavigationMenuTrigger>
+
                 <NavigationMenuContent>
                   <ul className="grid w-[400px] gap-3 p-6 md:w-[500px] md:grid-cols-2 lg:w-[650px] rounded-xl shadow-xl bg-white/95">
                     {services.map((service) => (
@@ -100,7 +119,7 @@ export default function Header() {
                         key={service.title}
                         title={service.title}
                         href={service.href}
-                        icon={service.icon || null}
+                        icon={service.icon}
                       >
                         {service.description}
                       </ListItem>
@@ -108,16 +127,21 @@ export default function Header() {
                   </ul>
                 </NavigationMenuContent>
               </NavigationMenuItem>
+
+              {/* Solutions */}
               <NavigationMenuItem
-                onMouseEnter={() => setHoveredMenu('solutions')}
+                onMouseEnter={() => setHoveredMenu("solutions")}
                 onMouseLeave={() => setHoveredMenu(null)}
               >
                 <NavigationMenuTrigger className={cn(
                   "font-medium bg-gradient-to-r",
-                  hoveredMenu === 'solutions'
+                  hoveredMenu === "solutions"
                     ? "from-blue-600/10 to-purple-600/10"
                     : "from-blue-600/0 to-purple-600/0"
-                )}>Solutions</NavigationMenuTrigger>
+                )}>
+                  Solutions
+                </NavigationMenuTrigger>
+
                 <NavigationMenuContent>
                   <ul className="grid w-[400px] gap-3 p-6 md:w-[500px] md:grid-cols-2 lg:w-[650px] rounded-xl shadow-xl bg-white/95">
                     {solutions.map((solution) => (
@@ -125,7 +149,7 @@ export default function Header() {
                         key={solution.title}
                         title={solution.title}
                         href={solution.href}
-                        icon={solution.icon || null}
+                        icon={solution.icon}
                       >
                         {solution.description}
                       </ListItem>
@@ -133,97 +157,110 @@ export default function Header() {
                   </ul>
                 </NavigationMenuContent>
               </NavigationMenuItem>
-              <NavigationMenuItem
-                onMouseEnter={() => setHoveredMenu('products')}
-                onMouseLeave={() => setHoveredMenu(null)}
-              >
-                <NavigationMenuTrigger className={cn(
-                  "font-medium bg-gradient-to-r",
-                  hoveredMenu === 'products'
-                    ? "from-blue-600/10 to-purple-600/10"
-                    : "from-blue-600/0 to-purple-600/0"
-                )}>Products</NavigationMenuTrigger>
-               <NavigationMenuItem>
-  <NavigationMenuLink
-    href="https://shop.victss.com"
-    target="_blank"
-    rel="noopener noreferrer"
-    className={cn(
-      navigationMenuTriggerStyle(),
-      "font-medium bg-gradient-to-r from-blue-600/0 to-purple-600/0 hover:from-blue-600/10 hover:to-purple-600/10 transition-all"
-    )}
-  >
-    Products
-  </NavigationMenuLink>
-</NavigationMenuItem>
+
+              {/* Shop - Direct Link */}
+              <NavigationMenuItem>
+                <NavigationMenuLink
+                  href={SHOP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    navigationMenuTriggerStyle(),
+                    "font-medium bg-gradient-to-r from-blue-600/0 to-purple-600/0 hover:from-blue-600/10 hover:to-purple-600/10 transition-all"
+                  )}
+                >
+                  Shop
+                </NavigationMenuLink>
               </NavigationMenuItem>
+
+              {/* Contact */}
               <NavigationMenuItem>
                 <Link href="/contact" legacyBehavior passHref>
                   <NavigationMenuLink className={cn(
                     navigationMenuTriggerStyle(),
                     "font-medium bg-gradient-to-r from-blue-600/0 to-purple-600/0 hover:from-blue-600/10 hover:to-purple-600/10 transition-all"
-                  )}>Contact</NavigationMenuLink>
+                  )}>
+                    Contact
+                  </NavigationMenuLink>
                 </Link>
               </NavigationMenuItem>
+
             </NavigationMenuList>
           </NavigationMenu>
         </div>
 
+        {/* Right Actions */}
         <div className="flex items-center gap-4">
+
           <Button
             asChild
             className="hidden md:flex bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-medium px-6 shadow-md hover:shadow-lg transform hover:translate-y-px transition-all"
           >
             <Link href="/contact">Get Started</Link>
           </Button>
+
+          {/* Mobile Toggle */}
           <Button
             variant="ghost"
             size="icon"
             className="md:hidden bg-gradient-to-r from-blue-600/5 to-purple-600/5"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
           >
-            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {isMenuOpen ? (
+              <X className="h-6 w-6" />
+            ) : (
+              <Menu className="h-6 w-6" />
+            )}
           </Button>
         </div>
       </div>
 
-      {/* Mobile menu with animation */}
+      {/* Mobile Menu */}
       <div
         className={cn(
           "md:hidden fixed inset-x-0 top-16 bg-white shadow-lg transition-all duration-300 ease-in-out overflow-hidden",
-          isMenuOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0"
+          isMenuOpen
+            ? "max-h-[calc(100vh-4rem)] opacity-100 overflow-y-auto"
+            : "max-h-0 opacity-0 pointer-events-none"
         )}
       >
         <div className="container py-6 space-y-4">
+
+          {/* Home */}
           <Link
             href="/"
             className="flex items-center py-2 px-4 rounded-lg hover:bg-gradient-to-r hover:from-blue-600/10 hover:to-purple-600/10 transition-colors"
-            onClick={() => setIsMenuOpen(false)}
+            onClick={closeMobileMenu}
           >
             <span className="font-medium">Home</span>
           </Link>
+
+          {/* About */}
           <Link
             href="/about"
             className="flex items-center py-2 px-4 rounded-lg hover:bg-gradient-to-r hover:from-blue-600/10 hover:to-purple-600/10 transition-colors"
-            onClick={() => setIsMenuOpen(false)}
+            onClick={closeMobileMenu}
           >
             <span className="font-medium">About</span>
           </Link>
 
-          {/* Mobile Services accordion */}
+          {/* Services Accordion */}
           <div className="border-t border-gray-100 pt-2">
             <details className="group">
               <summary className="flex justify-between items-center px-4 py-2 cursor-pointer rounded-lg hover:bg-gradient-to-r hover:from-blue-600/10 hover:to-purple-600/10">
                 <span className="font-medium">Services</span>
                 <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
               </summary>
+
               <div className="pl-4 mt-2 space-y-1">
                 {services.map((service) => (
                   <Link
                     key={service.title}
                     href={service.href}
                     className="flex items-center gap-2 px-4 py-2 text-sm text-gray-600 hover:text-blue-600 rounded-lg hover:bg-blue-50 transition-colors"
-                    onClick={() => setIsMenuOpen(false)}
+                    onClick={closeMobileMenu}
                   >
                     {service.title}
                   </Link>
@@ -232,20 +269,21 @@ export default function Header() {
             </details>
           </div>
 
-          {/* Mobile Solutions accordion */}
+          {/* Solutions Accordion */}
           <div className="border-t border-gray-100 pt-2">
             <details className="group">
               <summary className="flex justify-between items-center px-4 py-2 cursor-pointer rounded-lg hover:bg-gradient-to-r hover:from-blue-600/10 hover:to-purple-600/10">
                 <span className="font-medium">Solutions</span>
                 <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
               </summary>
+
               <div className="pl-4 mt-2 space-y-1">
                 {solutions.map((solution) => (
                   <Link
                     key={solution.title}
                     href={solution.href}
                     className="flex items-center gap-2 px-4 py-2 text-sm text-gray-600 hover:text-blue-600 rounded-lg hover:bg-blue-50 transition-colors"
-                    onClick={() => setIsMenuOpen(false)}
+                    onClick={closeMobileMenu}
                   >
                     {solution.title}
                   </Link>
@@ -254,55 +292,48 @@ export default function Header() {
             </details>
           </div>
 
-          <div className="border-t border-gray-100 pt-2">
-            <details className="group">
-              <summary className="flex justify-between items-center px-4 py-2 cursor-pointer rounded-lg hover:bg-gradient-to-r hover:from-blue-600/10 hover:to-purple-600/10">
-                <span className="font-medium">Products</span>
-                <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
-              </summary>
-              <div className="pl-4 mt-2 space-y-1">
-                {products.map((product) => (
-               <Link
-  href="https://shop.victss.com"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="flex items-center py-2 px-4 rounded-lg hover:bg-gradient-to-r hover:from-blue-600/10 hover:to-purple-600/10 transition-colors"
-  onClick={() => setIsMenuOpen(false)}
->
-  <span className="font-medium">Products</span>
-</Link>
-                ))}
-              </div>
-            </details>
-          </div>
+          {/* Shop - Direct Link, No Submenu */}
+          <Link
+            href={SHOP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center py-2 px-4 rounded-lg hover:bg-gradient-to-r hover:from-blue-600/10 hover:to-purple-600/10 transition-colors"
+            onClick={closeMobileMenu}
+          >
+            <span className="font-medium">Shop</span>
+          </Link>
 
+          {/* Contact */}
           <Link
             href="/contact"
             className="flex items-center py-2 px-4 rounded-lg hover:bg-gradient-to-r hover:from-blue-600/10 hover:to-purple-600/10 transition-colors"
-            onClick={() => setIsMenuOpen(false)}
+            onClick={closeMobileMenu}
           >
             <span className="font-medium">Contact</span>
           </Link>
 
+          {/* Get Started */}
           <div className="pt-4 border-t border-gray-100">
             <Button
               asChild
               className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 py-6 font-medium text-base"
             >
-              <Link href="/contact" onClick={() => setIsMenuOpen(false)}>
+              <Link href="/contact" onClick={closeMobileMenu}>
                 Get Started
               </Link>
             </Button>
           </div>
+
         </div>
       </div>
     </header>
   )
 }
 
+/* Navigation List Item */
 interface ListItemProps extends React.ComponentPropsWithoutRef<"a"> {
-  title: string;
-  icon?: string | null;
+  title: string
+  icon?: string | null
 }
 
 const ListItem = React.forwardRef<HTMLAnchorElement, ListItemProps>(
@@ -315,7 +346,7 @@ const ListItem = React.forwardRef<HTMLAnchorElement, ListItemProps>(
             href={href}
             className={cn(
               "block select-none space-y-1 rounded-lg p-4 leading-none no-underline outline-none transition-colors hover:bg-gradient-to-r hover:from-blue-600/10 hover:to-purple-600/10 group",
-              className,
+              className
             )}
             {...props}
           >
@@ -325,118 +356,118 @@ const ListItem = React.forwardRef<HTMLAnchorElement, ListItemProps>(
                   <span className="text-blue-600">{icon}</span>
                 </div>
               )}
-              <span className="text-sm font-medium bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent transition-transform group-hover:translate-x-1">{title}</span>
+
+              <span className="text-sm font-medium bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent transition-transform group-hover:translate-x-1">
+                {title}
+              </span>
             </div>
-            <p className="line-clamp-2 text-sm leading-snug text-gray-600 mt-1 pl-10 group-hover:text-gray-800">{children}</p>
+
+            <p className="line-clamp-2 text-sm leading-snug text-gray-600 mt-1 pl-10 group-hover:text-gray-800">
+              {children}
+            </p>
           </a>
         </NavigationMenuLink>
       </li>
     )
-  },
+  }
 )
+
 ListItem.displayName = "ListItem"
 
+/* Services */
 const services = [
   {
     title: "Odoo Services",
     href: "/services/odoo-solutions",
     description: "Complete Odoo implementation, customization, and support services.",
-    icon: "💼"
+    icon: "💼",
   },
   {
     title: "DevOps",
     href: "/coming-soon",
     description: "Streamline your development and operations with our DevOps expertise.",
-    icon: "⚙️"
+    icon: "⚙️",
   },
   {
     title: "Web Application",
     href: "/services/web-development",
     description: "Custom web applications tailored to your specific business requirements.",
-    icon: "🌐"
+    icon: "🌐",
   },
   {
     title: "ERP Implementation",
     href: "/services/erp-implementation",
     description: "End-to-end ERP implementation and customization services.",
-    icon: "📊"
+    icon: "📊",
   },
   {
     title: "IT Consulting",
     href: "/services/it-consulting",
     description: "Strategic IT guidance to help your business achieve its goals.",
-    icon: "💡"
+    icon: "💡",
   },
   {
     title: "Mobile Application",
     href: "/coming-soon",
     description: "Native and cross-platform mobile app development.",
-    icon: "📱"
+    icon: "📱",
   },
   {
     title: "OnlyOffice Implementation",
     href: "/services/only-office",
     description: "Collaborative office suite for creating, editing, and sharing documents online.",
-    icon: "📄"
+    icon: "📄",
   },
   {
     title: "MathType Implementation",
     href: "/services/math-type",
     description: "Make equations accessible to all users with MathML and screen reader support.",
-    icon: "➗"
+    icon: "➗",
   },
 ]
 
+/* Solutions */
 const solutions = [
   {
     title: "Wholesale",
     href: "/coming-soon",
     description: "Specialized IT solutions for wholesale distribution businesses.",
-    icon: "📦"
+    icon: "📦",
   },
   {
     title: "Service Management",
     href: "/coming-soon",
     description: "Streamline service operations and improve customer satisfaction.",
-    icon: "🔧"
+    icon: "🔧",
   },
   {
     title: "Project Management",
     href: "/coming-soon",
     description: "Tools and systems to manage projects efficiently and effectively.",
-    icon: "📋"
+    icon: "📋",
   },
   {
     title: "Manufacturing",
     href: "/coming-soon",
     description: "Optimize manufacturing processes with our specialized solutions.",
-    icon: "🏭"
+    icon: "🏭",
   },
   {
     title: "Logistics",
     href: "/coming-soon",
     description: "Enhance logistics operations with our technology solutions.",
-    icon: "🚚"
+    icon: "🚚",
   },
   {
     title: "HRMS",
     href: "/coming-soon",
     description: "Comprehensive human resource management systems for your business.",
-    icon: "👥"
+    icon: "👥",
   },
   {
     title: "Hospitality Management",
     href: "/coming-soon",
     description: "Specialized solutions for the hospitality industry.",
-    icon: "🏨"
-  },
-]
-
-const products = [
-  {
-    title: "greytHR Full-Suite HRMS",
-    href: "/products/greythr",
-    description: "A complete HRMS solution for payroll, attendance, leave, recruitment, and employee self-service.",
-    icon: "🧑‍💼"
+    icon: "🏨",
   },
 ]
